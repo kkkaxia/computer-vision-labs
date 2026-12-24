@@ -100,7 +100,7 @@ def main() -> None:
     colors = (plt.get_cmap("inferno")(matting.depth(photo))[..., :3] * 255).astype(np.uint8)
     card("08_cutout", before_after(photo, colors))
 
-    street = cv2.cvtColor(cv2.imread(str(LABS.parent / "data" / "singapore_buses.jpg")), cv2.COLOR_BGR2RGB)[40:466]
+    street = pixels.read(LABS.parent / "data" / "singapore_buses.jpg")[40:466]
 
     def boxes(ax):
         seen = detection.Detector("s")(street, 0.6)

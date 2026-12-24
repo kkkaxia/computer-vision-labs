@@ -5,11 +5,21 @@ All functions take and return RGB or gray images of type uint8, indexed as [row,
 
 from __future__ import annotations
 
+from pathlib import Path
+
 import cv2
 import numpy as np
 from numpy.typing import NDArray
 
 Image = NDArray[np.uint8]
+
+
+def read(path: Path) -> Image:
+    """Read a colour picture as RGB. OpenCV alone returns None for a missing file, without an error."""
+    image = cv2.imread(str(path))
+    if image is None:
+        raise FileNotFoundError(f"no picture in {path}")
+    return cv2.cvtColor(image, cv2.COLOR_BGR2RGB)
 
 
 def crop(image: Image, top: int, left: int, height: int, width: int) -> Image:

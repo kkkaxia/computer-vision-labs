@@ -2,14 +2,17 @@
 
 from __future__ import annotations
 
-from collections import Counter
+import csv
+from collections import Counter, defaultdict
 from dataclasses import dataclass
+from pathlib import Path
 
 import cv2
 import numpy as np
 import onnxruntime as ort
 from numpy.typing import NDArray
 
+from cvlabs import style as kz
 from cvlabs.pixels import Image
 from cvlabs.weights import fetch
 
@@ -40,13 +43,14 @@ class Detections:
     def __len__(self) -> int:
         return len(self.boxes)
 
-    def above(self, confidence: float) -> Detections:
-        keep = self.scores >= confidence
+    def pick(self, keep: NDArray[np.bool_]) -> Detections:
         return Detections(self.boxes[keep], self.scores[keep], self.labels[keep])
 
+    def above(self, confidence: float) -> Detections:
+        return self.pick(self.scores >= confidence)
+
     def only(self, *names: str) -> Detections:
-        keep = np.isin(self.labels, [CLASSES.index(n) for n in names])
-        return Detections(self.boxes[keep], self.scores[keep], self.labels[keep])
+        return self.pick(np.isin(self.labels, [CLASSES.index(n) for n in names]))
 
     def count(self) -> Counter[str]:
         return Counter(CLASSES[i] for i in self.labels)
@@ -86,9 +90,8 @@ class Detector:
         self.grid, self.stride = self._cells()
 
     def __call__(self, image: Image, confidence: float = 0.25, overlap: float = 0.45) -> Detections:
-        batch, ratio = self._prepare(image)
-        raw = self.session.run(None, {self.input_name: batch})[0][0]
-        return self._decode(raw, ratio, confidence, overlap)
+        batch, ratio = self.prepare(image)
+        return self.decode(self.raw(batch), ratio, confidence, overlap)
 
     def _cells(self) -> tuple[NDArray[np.float32], NDArray[np.float32]]:
         """Position and size of every grid cell; the network predicts boxes relative to them."""
@@ -100,7 +103,7 @@ class Detector:
             strides.append(np.full((n * n, 1), stride))
         return np.concatenate(grids).astype(np.float32), np.concatenate(strides).astype(np.float32)
 
-    def _prepare(self, image: Image) -> tuple[NDArray[np.float32], float]:
+    def prepare(self, image: Image) -> tuple[NDArray[np.float32], float]:
         """Fit the picture into a gray square without changing its proportions. The network expects BGR."""
         rows, cols = image.shape[:2]
         ratio = min(self.side / rows, self.side / cols)
@@ -109,7 +112,11 @@ class Detector:
         square[: small.shape[0], : small.shape[1]] = small[:, :, ::-1]
         return square.transpose(2, 0, 1)[None].astype(np.float32), ratio
 
-    def _decode(self, raw: NDArray[np.float32], ratio: float, confidence: float, overlap: float) -> Detections:
+    def raw(self, batch: NDArray[np.float32]) -> NDArray[np.float32]:
+        """One row per grid cell: box (4 numbers), chance that there is any object, then a score for each class."""
+        return self.session.run(None, {self.input_name: batch})[0][0]
+
+    def decode(self, raw: NDArray[np.float32], ratio: float, confidence: float, overlap: float) -> Detections:
         """Turn offsets into pixels, multiply objectness by class score, then suppress duplicates class by class."""
         scores = raw[:, 4:5] * raw[:, 5:]
         labels, best = scores.argmax(axis=1), scores.max(axis=1)
@@ -126,6 +133,23 @@ class Detector:
 
 def _groups(labels: NDArray[np.int64]) -> list[NDArray[np.int64]]:
     return [np.flatnonzero(labels == label) for label in np.unique(labels)]
+
+
+def read_labels(path: Path) -> dict[int, tuple[Detections, Detections]]:
+    """Objects labelled by people: single ones and crowds, by the number of the photo."""
+    rows = defaultdict(list)
+    with path.open(encoding="utf-8") as file:
+        for r in csv.DictReader(file):
+            x, y, width, height = (float(r[k]) for k in ("x", "y", "width", "height"))
+            box = (x, y, x + width, y + height)
+            rows[int(r["image"])].append((box, CLASSES.index(r["label"]), r["crowd"] == "1"))
+    return {photo: (_labelled(items, False), _labelled(items, True)) for photo, items in rows.items()}
+
+
+def _labelled(items: list, crowd: bool) -> Detections:
+    chosen = [(box, label) for box, label, is_crowd in items if is_crowd == crowd]
+    boxes = np.array([box for box, _ in chosen], np.float32).reshape(-1, 4)
+    return Detections(boxes, np.ones(len(chosen), np.float32), np.array([k for _, k in chosen], np.int64))
 
 
 def match(found: Detections, truth: Detections, limit: float = 0.5) -> NDArray[np.bool_]:
@@ -171,3 +195,11 @@ def average_precision(precision: NDArray[np.float64], recall: NDArray[np.float64
     levels = np.linspace(0, 1, 101)
     index = np.searchsorted(recall, levels)
     return float(np.mean([best[i] if i < len(best) else 0.0 for i in index]))
+
+
+def draw(ax, found: Detections, *, color: str = kz.ACCENT, size: float = 7, names: bool = True) -> None:
+    """Draw the boxes on a picture that is already on the axes, with the class and confidence of each."""
+    for (x1, y1, x2, y2), score, label in zip(found.boxes, found.scores, found.labels, strict=True):
+        text = f"{CLASSES[label]} {score:.2f}" if names else None
+        side = "top" if y1 > 24 else "bottom"
+        kz.box(ax, x1, y1, x2 - x1, y2 - y1, text, color=color, size=size, label_side=side)

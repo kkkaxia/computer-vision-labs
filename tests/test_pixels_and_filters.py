@@ -13,6 +13,13 @@ def photo():
     return data.coffee()
 
 
+def test_reading_gives_rgb_and_a_missing_file_is_an_error(tmp_path):
+    cv2.imwrite(str(tmp_path / "red.png"), np.full((2, 2, 3), (0, 0, 255), np.uint8))  # OpenCV writes blue first
+    assert pixels.read(tmp_path / "red.png")[0, 0].tolist() == [255, 0, 0]
+    with pytest.raises(FileNotFoundError):
+        pixels.read(tmp_path / "missing.png")
+
+
 def test_crop_uses_rows_first(photo):
     piece = pixels.crop(photo, top=10, left=30, height=5, width=8)
     assert piece.shape == (5, 8, 3)
