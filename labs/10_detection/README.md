@@ -27,6 +27,10 @@ class and overlaps a labelled object with IoU of at least 0.5.
   also reports 4 cars at 0.7 there, and one of them is wrong.
 - The numbers come from OpenCV 5.1 on an x86 processor. On an Arm processor, with OpenCV 5.1 or 4.14, they change by up to 0.4 points.
 
+![Animation: the threshold goes up, boxes on a street photo disappear, and the counts of correct, wrong and missed objects change](threshold.gif)
+
+Green boxes are correct, orange ones are wrong, dotted blue ones mark missed objects. `python labs/10_detection/animate.py` draws the animation.
+
 ## Code
 
 [`src/cvlabs/detection.py`](../../src/cvlabs/detection.py), run with `python labs/10_detection/run.py`. The network returns raw numbers for 3549 or 8400
@@ -35,4 +39,5 @@ The tests compare the suppression with the OpenCV version.
 
 The first version used Ultralytics YOLOv8. Its AGPL licence would extend to this repository, so the lab uses YOLOX (Apache-2.0).
 
-Photo: SgTransport, [Mercedes-Benz O405G Hispano Mk2](https://www.flickr.com/photos/sgtransport/8195678412/), CC BY 2.0, boxes added.
+Photo: SgTransport, [Mercedes-Benz O405G Hispano Mk2](https://www.flickr.com/photos/sgtransport/8195678412/), CC BY 2.0, boxes added. Animation: Elliott Brown,
+[Golders Green Road, Golders Green - shops](https://www.flickr.com/photos/ell-r-brown/7871818696/), CC BY 2.0, cropped, boxes added.

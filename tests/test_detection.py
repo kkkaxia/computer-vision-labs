@@ -87,3 +87,15 @@ def test_the_right_number_of_cars_can_hide_a_wrong_box():
     cars = found.above(0.7).only("car")
     assert len(cars) == len(truth.only("car")) == 4
     assert det.match(cars, truth).sum() == 3
+
+
+@pytest.mark.weights
+def test_counts_shown_in_the_animation():
+    """threshold.gif runs the network once and only cuts the list, which must give the same boxes as a new run."""
+    truth, _ = det.read_labels(DATA / "coco_people_and_cars.csv")[142472]
+    photo, detector = pixels.read(DATA / "golders_green_road.jpg"), det.Detector("s")
+    found = detector(photo, 0.02).only("person", "car")
+    for threshold, boxes, correct in ((0.02, 16, 8), (0.25, 10, 8), (0.5, 7, 6), (0.9, 1, 1)):
+        kept = found.above(threshold)
+        assert (len(kept), det.match(kept, truth).sum()) == (boxes, correct)
+        assert np.array_equal(kept.boxes, detector(photo, threshold).only("person", "car").boxes)

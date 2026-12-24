@@ -7,6 +7,7 @@ The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/), ver
 ### Added
 
 - `notebooks/tour.ipynb`: detection on one photo, from the raw output of the network to boxes compared with labels. The tests run it.
+- `labs/10_detection/threshold.gif` and its script `animate.py`: boxes on the same photo while the threshold goes from 0.02 to 0.90.
 - A test that compares the numbers in both READMEs and in the tables of the lab pages with `results.json`.
 - `Detector.prepare`, `raw` and `decode`, so that every step of the detection can be looked at. `read_labels` and `draw` moved from lab 10 to the
   package.

@@ -57,6 +57,11 @@ sieć pomija 60% obiektów. Szczegóły są na [stronie laboratorium 10](labs/10
 Notatnik [`notebooks/tour.ipynb`](notebooks/tour.ipynb) prowadzi przez jedno zdjęcie, od surowego wyniku sieci do ramek. Na ulicy oznaczono dziesięć
 osób i samochodów i tyle samo zgłasza sieć, ale dwie jej ramki są błędne, a dwa obiekty zostały pominięte.
 
+<img src="labs/10_detection/threshold.gif" alt="Animacja: próg rośnie od 0,02 do 0,90, na zdjęciu ulicy znikają ramki i zmieniają się liczby obiektów poprawnych, błędnych i pominiętych" width="100%">
+
+To samo zdjęcie przy rosnącym progu. Przy 0,02 błędnych jest osiem z szesnastu ramek. Przy 0,9 nie ma już żadnej błędnej, ale sieć pomija dziewięć
+z dziesięciu obiektów. Autobus nie jest liczony, bo oznaczenia obejmują tylko osoby i samochody.
+
 ## Błędy znalezione przy przepisywaniu
 
 Pierwsze wersje były notatnikami, w których wystarczało, że obraz wygląda dobrze. Dopiero pomiary pokazały, czego nie było widać.

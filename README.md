@@ -55,6 +55,11 @@ With a threshold of 0.25 YOLOX-s finds 66% of the objects and 74% of its boxes a
 The notebook [`notebooks/tour.ipynb`](notebooks/tour.ipynb) follows one photo from the raw output of the network to the boxes. The street has ten
 labelled people and cars, and the network reports ten as well. Two of its boxes are wrong and two objects are missed.
 
+<img src="labs/10_detection/threshold.gif" alt="Animation: the threshold goes up from 0.02 to 0.90, boxes on a street photo disappear and the numbers of correct, wrong and missed objects change" width="100%">
+
+The same photo with the threshold going up. At 0.02 eight of the sixteen boxes are wrong. At 0.9 no wrong box is left, but nine of the ten objects
+are missed. The bus is not counted, because the labels list only people and cars.
+
 ## Mistakes found while rewriting
 
 The first versions were notebooks where a picture that looked fine was enough. Measuring showed what the eye had missed.
