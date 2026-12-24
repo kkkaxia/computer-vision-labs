@@ -1,0 +1,51 @@
+{
+  "shapes": {
+    "shapes": 600,
+    "rotated_rectangle": 1.0,
+    "upright_box": 0.9683,
+    "noise_share": [
+      0.0,
+      0.02,
+      0.05,
+      0.1,
+      0.2,
+      0.3
+    ],
+    "by_cleaning": {
+      "median 5x5": [
+        1.0,
+        1.0,
+        1.0,
+        1.0,
+        0.9567,
+        0.745
+      ],
+      "opening and closing 5x5": [
+        1.0,
+        0.755,
+        0.6967,
+        0.4667,
+        0.01,
+        0.0017
+      ],
+      "no cleaning": [
+        1.0,
+        0.925,
+        0.7367,
+        0.7283,
+        0.73,
+        0.7233
+      ]
+    }
+  },
+  "textures": {
+    "brightness_histogram": {
+      "same light": 0.7292,
+      "other light": 0.4271
+    },
+    "pattern_histogram": {
+      "same light": 0.9896,
+      "other light": 1.0
+    }
+  }
+}

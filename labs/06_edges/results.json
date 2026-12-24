@@ -1,0 +1,35 @@
+{
+  "coins": {
+    "truth": 24,
+    "hough_by_votes": {
+      "10": 65,
+      "15": 35,
+      "20": 24,
+      "25": 24,
+      "30": 24,
+      "35": 23,
+      "40": 18,
+      "45": 11,
+      "50": 7,
+      "55": 5,
+      "60": 3
+    },
+    "threshold_and_contours": 22,
+    "otsu": 105.0
+  },
+  "canny_precision_recall": {
+    "noisy": [
+      0.4129,
+      0.9505
+    ],
+    "noisy, median 5x5 first": [
+      0.9396,
+      0.5041
+    ]
+  },
+  "chessboard_segments_by_votes": {
+    "40": 38,
+    "80": 29,
+    "120": 21
+  }
+}

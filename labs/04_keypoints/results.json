@@ -1,0 +1,84 @@
+{
+  "rotation": {
+    "0": {
+      "matches": 500,
+      "correct": 500
+    },
+    "15": {
+      "matches": 370,
+      "correct": 357
+    },
+    "30": {
+      "matches": 353,
+      "correct": 330
+    },
+    "45": {
+      "matches": 347,
+      "correct": 320
+    },
+    "60": {
+      "matches": 339,
+      "correct": 306
+    },
+    "75": {
+      "matches": 347,
+      "correct": 313
+    },
+    "90": {
+      "matches": 362,
+      "correct": 318
+    },
+    "120": {
+      "matches": 349,
+      "correct": 294
+    },
+    "150": {
+      "matches": 347,
+      "correct": 278
+    },
+    "180": {
+      "matches": 500,
+      "correct": 469
+    }
+  },
+  "scale_at_30_degrees": {
+    "1.0": {
+      "matches": 353,
+      "correct": 330
+    },
+    "0.9": {
+      "matches": 263,
+      "correct": 245
+    },
+    "0.8": {
+      "matches": 295,
+      "correct": 273
+    },
+    "0.7": {
+      "matches": 247,
+      "correct": 231
+    },
+    "0.6": {
+      "matches": 205,
+      "correct": 176
+    },
+    "0.5": {
+      "matches": 177,
+      "correct": 131
+    },
+    "0.4": {
+      "matches": 146,
+      "correct": 86
+    },
+    "0.3": {
+      "matches": 124,
+      "correct": 33
+    }
+  },
+  "chessboard": {
+    "true_corners": 49,
+    "found_within_2px": 49,
+    "mean_error_px": 0.8399,
+    "mean_error_px_refined": 0.0952
+  }
+}
