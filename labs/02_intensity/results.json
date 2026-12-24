@@ -1,0 +1,10 @@
+{
+  "pixels_wrapped_by_plus_80": 0.5025,
+  "pixels_wrong_after_convertScaleAbs": 0.4475,
+  "tonal_range": {
+    "photo": 232,
+    "photo_equalised": 249,
+    "hazy": 58,
+    "hazy_equalised": 242
+  }
+}

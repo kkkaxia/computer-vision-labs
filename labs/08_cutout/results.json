@@ -1,0 +1,8 @@
+{
+  "depth_rank_correlation": 0.9678,
+  "measured_pixels": 0.9265,
+  "uncertain_mask_pixels": {
+    "cup on a plain table": 0.0171,
+    "motorcycle in a garage": 0.1163
+  }
+}

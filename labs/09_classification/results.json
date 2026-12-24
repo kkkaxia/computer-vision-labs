@@ -1,0 +1,76 @@
+{
+  "validation": {
+    "dense 128, 3 epochs": {
+      "parameters": 101770,
+      "train_accuracy": 0.8756,
+      "validation_accuracy": 0.871
+    },
+    "dense 128, 10 epochs": {
+      "parameters": 101770,
+      "train_accuracy": 0.9143,
+      "validation_accuracy": 0.8831
+    },
+    "dense 128, 25 epochs": {
+      "parameters": 101770,
+      "train_accuracy": 0.9458,
+      "validation_accuracy": 0.8818
+    },
+    "dense 16, 10 epochs": {
+      "parameters": 12730,
+      "train_accuracy": 0.8776,
+      "validation_accuracy": 0.8623
+    },
+    "dense 512, 10 epochs": {
+      "parameters": 407050,
+      "train_accuracy": 0.9228,
+      "validation_accuracy": 0.8787
+    },
+    "dense 128 + 64, 10 epochs": {
+      "parameters": 109386,
+      "train_accuracy": 0.9152,
+      "validation_accuracy": 0.8754
+    },
+    "convolutional, 10 epochs": {
+      "parameters": 121930,
+      "train_accuracy": 0.9295,
+      "validation_accuracy": 0.9122
+    }
+  },
+  "chosen": "convolutional, 10 epochs",
+  "test": {
+    "dense 128, 10 epochs": {
+      "test_accuracy": 0.8764,
+      "recall_by_class": {
+        "T-shirt": 0.875,
+        "trousers": 0.975,
+        "pullover": 0.797,
+        "dress": 0.946,
+        "coat": 0.797,
+        "sandal": 0.974,
+        "shirt": 0.565,
+        "sneaker": 0.965,
+        "bag": 0.958,
+        "ankle boot": 0.912
+      },
+      "confident_mistakes": 232,
+      "mistakes": 1236
+    },
+    "convolutional, 10 epochs": {
+      "test_accuracy": 0.9062,
+      "recall_by_class": {
+        "T-shirt": 0.89,
+        "trousers": 0.978,
+        "pullover": 0.912,
+        "dress": 0.929,
+        "coat": 0.861,
+        "sandal": 0.98,
+        "shirt": 0.603,
+        "sneaker": 0.965,
+        "bag": 0.983,
+        "ankle boot": 0.961
+      },
+      "confident_mistakes": 209,
+      "mistakes": 938
+    }
+  }
+}

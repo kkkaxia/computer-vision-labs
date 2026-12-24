@@ -1,0 +1,130 @@
+{
+  "photos": {
+    "singapore_buses": {
+      "labelled": {
+        "person": 5,
+        "car": 4
+      },
+      "nano": {
+        "0.05": {
+          "car": 5,
+          "person": 13
+        },
+        "0.25": {
+          "car": 4,
+          "person": 1
+        },
+        "0.7": {
+          "car": 4,
+          "person": 1
+        }
+      },
+      "s": {
+        "0.05": {
+          "car": 8,
+          "person": 8
+        },
+        "0.25": {
+          "car": 7,
+          "person": 3
+        },
+        "0.7": {
+          "car": 4,
+          "person": 1
+        }
+      }
+    },
+    "golders_green_road": {
+      "labelled": {
+        "person": 6,
+        "car": 4
+      },
+      "nano": {
+        "0.05": {
+          "car": 9,
+          "person": 5
+        },
+        "0.25": {
+          "car": 5,
+          "person": 2
+        },
+        "0.7": {
+          "car": 1
+        }
+      },
+      "s": {
+        "0.05": {
+          "car": 6,
+          "person": 5
+        },
+        "0.25": {
+          "car": 6,
+          "person": 4
+        },
+        "0.7": {
+          "car": 4,
+          "person": 1
+        }
+      }
+    }
+  },
+  "evaluation": {
+    "nano": {
+      "photos": 300,
+      "objects": 2193,
+      "ap50": 0.4785,
+      "by_threshold": {
+        "0.05": {
+          "precision": 0.295,
+          "recall": 0.5796
+        },
+        "0.25": {
+          "precision": 0.6676,
+          "recall": 0.4314
+        },
+        "0.7": {
+          "precision": 0.9536,
+          "recall": 0.197
+        }
+      }
+    },
+    "s": {
+      "photos": 300,
+      "objects": 2193,
+      "ap50": 0.7076,
+      "by_threshold": {
+        "0.05": {
+          "precision": 0.4162,
+          "recall": 0.7747
+        },
+        "0.25": {
+          "precision": 0.7375,
+          "recall": 0.6648
+        },
+        "0.7": {
+          "precision": 0.9565,
+          "recall": 0.4013
+        }
+      }
+    },
+    "nano, red and blue swapped": {
+      "photos": 300,
+      "objects": 2193,
+      "ap50": 0.4271,
+      "by_threshold": {
+        "0.05": {
+          "precision": 0.2849,
+          "recall": 0.5326
+        },
+        "0.25": {
+          "precision": 0.665,
+          "recall": 0.3666
+        },
+        "0.7": {
+          "precision": 0.9581,
+          "recall": 0.1564
+        }
+      }
+    }
+  }
+}
