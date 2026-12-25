@@ -54,6 +54,14 @@ na 300 oznaczonych zdjęciach, na których są 2193 osoby i samochody.
 Przy progu 0,25 YOLOX-s znajduje 66% obiektów, a 74% jej ramek jest poprawnych. Przy progu 0,7 poprawne są prawie wszystkie ramki (96%), ale
 sieć pomija 60% obiektów. Szczegóły są na [stronie laboratorium 10](labs/10_detection/README.md).
 
+Notatnik [`notebooks/tour.ipynb`](notebooks/tour.ipynb) prowadzi przez jedno zdjęcie, od surowego wyniku sieci do ramek. Na ulicy oznaczono dziesięć
+osób i samochodów i tyle samo zgłasza sieć, ale dwie jej ramki są błędne, a dwa obiekty zostały pominięte.
+
+<img src="labs/10_detection/threshold.gif" alt="Animacja: próg rośnie od 0,02 do 0,90, na zdjęciu ulicy znikają ramki i zmieniają się liczby obiektów poprawnych, błędnych i pominiętych" width="100%">
+
+To samo zdjęcie przy rosnącym progu. Przy 0,02 błędnych jest osiem z szesnastu ramek. Przy 0,9 nie ma już żadnej błędnej, ale sieć pomija dziewięć
+z dziesięciu obiektów. Autobus nie jest liczony, bo oznaczenia obejmują tylko osoby i samochody.
+
 ## Błędy znalezione przy przepisywaniu
 
 Pierwsze wersje były notatnikami, w których wystarczało, że obraz wygląda dobrze. Dopiero pomiary pokazały, czego nie było widać.
@@ -78,12 +86,14 @@ python labs/06_edges/run.py
 Każde laboratorium ma własny skrypt `run.py`, który zapisuje obok siebie `figure.png` i `results.json`. Laboratoria 1-6 nie potrzebują niczego
 więcej. Laboratoria 8 i 10 raz pobierają gotowe sieci. Laboratoria 9 i 11 uczą sieci od zera i wymagają `pip install -e ".[train]"` (TensorFlow).
 
-Testy: `pytest`. Uruchamiają laboratoria 1-6 od nowa i porównują liczby z zapisanymi.
+Testy: `pytest`. Uruchamiają laboratoria 1-6 od nowa, porównują liczby z zapisanymi i sprawdzają liczby w tym pliku oraz w tabelach na stronach
+laboratoriów. Notatnik uruchamia `pytest --nbmake notebooks`. Za pierwszym razem pobierane są dwie małe sieci i YOLOX-s, razem 44 MB.
 
 ## Struktura
 
 ```text
 labs/            osobny folder na każde laboratorium: opis, skrypt, rysunek, liczby
+notebooks/       tour.ipynb, detekcja na jednym zdjęciu krok po kroku
 src/cvlabs/
   pixels.py, intensity.py, geometry.py, filters.py, morphology.py
   keypoints.py   narożniki, ORB, dopasowanie
@@ -94,7 +104,7 @@ src/cvlabs/
   fashion.py     sieci dla Fashion-MNIST
   weights.py     pobiera sieci i sprawdza sumy kontrolne
 data/            dwa zdjęcia, oznaczenia obiektów, źródła i licencje
-tests/           obrazy i ramki ze znanymi odpowiedziami
+tests/           obrazy i ramki ze znanymi odpowiedziami, liczby w tekstach
 ```
 
 ## Ograniczenia

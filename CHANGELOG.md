@@ -2,6 +2,23 @@
 
 The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/), versions follow [SemVer](https://semver.org/).
 
+## [1.1.0] - 2026-12-24
+
+### Added
+
+- `notebooks/tour.ipynb`: detection on one photo, from the raw output of the network to boxes compared with labels. The tests run it.
+- `labs/10_detection/threshold.gif` and its script `animate.py`: boxes on the same photo while the threshold goes from 0.02 to 0.90.
+- A test that compares the numbers in both READMEs and in the tables of the lab pages with `results.json`.
+- `Detector.prepare`, `raw` and `decode`, so that every step of the detection can be looked at. `read_labels` and `draw` moved from lab 10 to the
+  package.
+- `pixels.read`, which raises an error for a missing file. `cv2.imread` returns `None`.
+
+### Fixed
+
+- The test of the saved numbers accepted a difference of 1.5, so 0.87 and 0.1 passed as equal. Counts must now be equal and decimals may differ
+  by 0.001. All saved numbers passed the stricter test and none was changed.
+- One exception has its own limit: ORB matches in lab 4 may differ by 5, because they depend on the build of OpenCV.
+
 ## [1.0.0] - 2026-12-24
 
 ### Changed

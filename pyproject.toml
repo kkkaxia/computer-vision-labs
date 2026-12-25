@@ -4,7 +4,7 @@ build-backend = "setuptools.build_meta"
 
 [project]
 name = "cvlabs"
-version = "1.0.0"
+version = "1.1.0"
 description = "Ten computer vision labs: from pixels and filters to keypoints, detection and neural networks"
 readme = "README.md"
 license = "MIT"
@@ -20,7 +20,7 @@ dependencies = [
 
 [project.optional-dependencies]
 train = ["tensorflow>=2.20"]
-dev = ["pytest>=8", "ruff>=0.9"]
+dev = ["ipykernel>=6", "nbmake>=1.5", "pytest>=8", "ruff>=0.9"]
 
 [tool.setuptools.packages.find]
 where = ["src"]
@@ -31,7 +31,7 @@ cvlabs = ["fonts/*"]
 [tool.pytest.ini_options]
 testpaths = ["tests"]
 pythonpath = ["src"]
-markers = ["weights: downloads a small pretrained network (8 MB in total)"]
+markers = ["weights: downloads a pretrained network (44 MB in total)"]
 
 [tool.ruff]
 line-length = 120

@@ -52,6 +52,14 @@ on 300 labelled photos with 2193 people and cars.
 With a threshold of 0.25 YOLOX-s finds 66% of the objects and 74% of its boxes are correct. At 0.7 nearly every box is correct (96%), but
 60% of the objects are missed. Details are on the [page of lab 10](labs/10_detection/README.md).
 
+The notebook [`notebooks/tour.ipynb`](notebooks/tour.ipynb) follows one photo from the raw output of the network to the boxes. The street has ten
+labelled people and cars, and the network reports ten as well. Two of its boxes are wrong and two objects are missed.
+
+<img src="labs/10_detection/threshold.gif" alt="Animation: the threshold goes up from 0.02 to 0.90, boxes on a street photo disappear and the numbers of correct, wrong and missed objects change" width="100%">
+
+The same photo with the threshold going up. At 0.02 eight of the sixteen boxes are wrong. At 0.9 no wrong box is left, but nine of the ten objects
+are missed. The bus is not counted, because the labels list only people and cars.
+
 ## Mistakes found while rewriting
 
 The first versions were notebooks where a picture that looked fine was enough. Measuring showed what the eye had missed.
@@ -76,12 +84,14 @@ python labs/06_edges/run.py
 Every lab has its own `run.py`, which writes `figure.png` and `results.json` next to itself. Labs 1 to 6 need nothing more. Labs 8 and 10 download
 pretrained networks once. Labs 9 and 11 train networks and need `pip install -e ".[train]"` (TensorFlow).
 
-Tests: `pytest`. They run labs 1 to 6 again and compare the numbers with the saved ones.
+Tests: `pytest`. They run labs 1 to 6 again, compare the numbers with the saved ones, and check the numbers in this file and in the tables of the
+lab pages. `pytest --nbmake notebooks` runs the notebook. The first run downloads two small networks and YOLOX-s, 44 MB in total.
 
 ## Structure
 
 ```text
 labs/            one folder per lab: page, script, figure, numbers
+notebooks/       tour.ipynb, detection on one photo step by step
 src/cvlabs/
   pixels.py, intensity.py, geometry.py, filters.py, morphology.py
   keypoints.py   corners, ORB, matching
@@ -92,7 +102,7 @@ src/cvlabs/
   fashion.py     networks for Fashion-MNIST
   weights.py     downloads networks and checks their checksums
 data/            two photos, labels, sources and licences
-tests/           pictures and boxes with known answers
+tests/           pictures and boxes with known answers, numbers in the texts
 ```
 
 ## Limitations
